@@ -47,6 +47,35 @@
             @endif
         </div>
 
+        <div class="mt-4">
+            <x-input-label for="company_name" value="Nazwa firmy" />
+            <x-text-input id="company_name" name="company_name" type="text" class="mt-1 block w-full"
+                        value="{{ old('company_name', $user->company_name) }}" />
+            <x-input-error :messages="$errors->get('company_name')" class="mt-2" />
+        </div>
+
+        <div class="mt-4">
+            <x-input-label for="company_address" value="Adres firmy" />
+            <x-text-input id="company_address" name="company_address" type="text" class="mt-1 block w-full"
+                        value="{{ old('company_address', $user->company_address) }}" />
+            <x-input-error :messages="$errors->get('company_address')" class="mt-2" />
+        </div>
+
+        <div class="mt-4">
+            <x-input-label for="company_nip" value="NIP" />
+            <x-text-input id="company_nip" name="company_nip" type="text" class="mt-1 block w-full"
+                        value="{{ old('company_nip', $user->company_nip) }}" />
+            <x-input-error :messages="$errors->get('company_nip')" class="mt-2" />
+        </div>
+
+        <div class="mt-4">
+            <x-input-label for="company_bank_account" value="Nr rachunku bankowego" />
+            <x-text-input id="company_bank_account" name="company_bank_account" type="text" class="mt-1 block w-full"
+                        value="{{ old('company_bank_account', $user->company_bank_account) }}" />
+            <x-input-error :messages="$errors->get('company_bank_account')" class="mt-2" />
+        </div>
+
+
         <div class="flex items-center gap-4">
             <x-primary-button>{{ __('Save') }}</x-primary-button>
 

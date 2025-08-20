@@ -25,6 +25,12 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
+            // ⬇⬇ Twoje nowe pola profilu
+            'company_name'         => ['nullable', 'string', 'max:255'],
+            'company_address'      => ['nullable', 'string', 'max:255'],
+            'company_nip'          => ['nullable', 'regex:/^\d{10}$/'], // prosty PL NIP: 10 cyfr
+            'company_regon'        => ['nullable', 'string', 'max:20'],
+            'company_bank_account' => ['nullable', 'string', 'max:64'],
         ];
     }
 }
